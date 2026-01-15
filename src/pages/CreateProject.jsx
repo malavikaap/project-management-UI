@@ -1,4 +1,3 @@
-
 import { useContext, useState } from "react";
 import { ProjectContext } from "../context/ProjectContext";
 import { useNavigate } from "react-router-dom";
@@ -15,13 +14,12 @@ function CreateProject() {
   const [endDate, setEndDate] = useState("");
   const [status, setStatus] = useState(null);
   const [priority, setPriority] = useState(null);
-  const [assignees, setAssignees] = useState([]); // multi-select
-  const [projectManager, setProjectManager] = useState(null); // single-select
+  const [assignees, setAssignees] = useState([]);
+  const [projectManager, setProjectManager] = useState(null);
   const [reminders, setReminders] = useState([]);
   const [reminderText, setReminderText] = useState("");
   const [reminderDate, setReminderDate] = useState("");
 
-  // Options for selects
   const teamOptions = [
     { value: "Alice", label: "Alice" },
     { value: "Bob", label: "Bob" },
@@ -99,7 +97,6 @@ function CreateProject() {
 
       <form onSubmit={handleSubmit} className="space-y-3">
 
-        {/* Project Name */}
         <input
           className="border p-2 w-full"
           placeholder="Project Name"
@@ -107,7 +104,6 @@ function CreateProject() {
           onChange={e => setName(e.target.value)}
         />
 
-        {/* Description */}
         <textarea
           className="border p-2 w-full"
           placeholder="Description"
@@ -115,7 +111,6 @@ function CreateProject() {
           onChange={e => setDescription(e.target.value)}
         />
 
-        {/* Start Date */}
         <div className="flex flex-col">
           <label className="text-sm text-gray-600 mb-1">Start Date</label>
           <input
@@ -126,7 +121,6 @@ function CreateProject() {
           />
         </div>
 
-        {/* End Date */}
         <div className="flex flex-col">
           <label className="text-sm text-gray-600 mb-1">End Date</label>
           <input
@@ -137,7 +131,6 @@ function CreateProject() {
           />
         </div>
 
-        {/* Project Manager */}
         <Select
           options={teamOptions}
           placeholder="Select Project Manager"
@@ -145,7 +138,6 @@ function CreateProject() {
           onChange={setProjectManager}
         />
 
-        {/* Assignees */}
         <Select
           options={teamOptions}
           isMulti
@@ -154,7 +146,6 @@ function CreateProject() {
           onChange={setAssignees}
         />
 
-        {/* Status */}
         <Select
           options={statusOptions}
           placeholder="Select Status"
@@ -162,7 +153,6 @@ function CreateProject() {
           onChange={setStatus}
         />
 
-        {/* Priority */}
         <Select
           options={priorityOptions}
           placeholder="Select Priority"
@@ -170,7 +160,6 @@ function CreateProject() {
           onChange={setPriority}
         />
 
-        {/* Reminders */}
         <div className="border p-3">
           <h3 className="font-semibold mb-1">Reminders</h3>
           <input
@@ -211,7 +200,6 @@ function CreateProject() {
           )}
         </div>
 
-        {/* Save Project */}
         <button className="bg-blue-600 text-white px-4 py-2 rounded cursor-pointer w-full">
           Save Project
         </button>

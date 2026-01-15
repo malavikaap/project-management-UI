@@ -1,5 +1,3 @@
-
-
 import React, { useContext, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ProjectContext } from "../context/ProjectContext";
@@ -14,22 +12,19 @@ export default function ProjectDetails() {
   const project = projects.find(p => String(p.id) === String(id));
   if (!project) return <p className="p-6">Project not found</p>;
 
-  /* ================= TASK STATE ================= */
   const [taskName, setTaskName] = useState("");
   const [taskDesc, setTaskDesc] = useState("");
   const [taskUser, setTaskUser] = useState("");
   const [taskStatus, setTaskStatus] = useState("Todo");
 
-  /* ================= REMINDER STATE ================= */
   const [reminderText, setReminderText] = useState("");
   const [reminderDate, setReminderDate] = useState("");
 
-  /* ================= PROGRESS ================= */
   const totalTasks = project.tasks?.length || 0;
   const completedTasks =
     project.tasks?.filter(t => t.status === "Done").length || 0;
 
-  /* ================= TASK FUNCTIONS ================= */
+  //add task
   const addTask = () => {
     if (!taskName || !taskUser) {
       alert("Task name and assigned user required");
@@ -39,18 +34,18 @@ export default function ProjectDetails() {
     setProjects(projects.map(p =>
       p.id === project.id
         ? {
-            ...p,
-            tasks: [
-              ...p.tasks,
-              {
-                id: Date.now(),
-                name: taskName,
-                description: taskDesc,
-                assignedUser: taskUser,
-                status: taskStatus
-              }
-            ]
-          }
+          ...p,
+          tasks: [
+            ...p.tasks,
+            {
+              id: Date.now(),
+              name: taskName,
+              description: taskDesc,
+              assignedUser: taskUser,
+              status: taskStatus
+            }
+          ]
+        }
         : p
     ));
 
@@ -60,19 +55,21 @@ export default function ProjectDetails() {
     setTaskStatus("Todo");
   };
 
+  //update task
   const updateTaskStatus = (taskId, status) => {
     setProjects(projects.map(p =>
       p.id === project.id
         ? {
-            ...p,
-            tasks: p.tasks.map(t =>
-              t.id === taskId ? { ...t, status } : t
-            )
-          }
+          ...p,
+          tasks: p.tasks.map(t =>
+            t.id === taskId ? { ...t, status } : t
+          )
+        }
         : p
     ));
   };
 
+  //delete task
   const deleteTask = (taskId) => {
     setProjects(projects.map(p =>
       p.id === project.id
@@ -81,7 +78,7 @@ export default function ProjectDetails() {
     ));
   };
 
-  /* ================= REMINDER FUNCTIONS ================= */
+  //add reminder
   const addReminder = () => {
     if (!reminderText || !reminderDate) {
       alert("Reminder date and text required");
@@ -91,12 +88,12 @@ export default function ProjectDetails() {
     setProjects(projects.map(p =>
       p.id === project.id
         ? {
-            ...p,
-            reminders: [
-              ...p.reminders,
-              { id: Date.now(), text: reminderText, date: reminderDate }
-            ]
-          }
+          ...p,
+          reminders: [
+            ...p.reminders,
+            { id: Date.now(), text: reminderText, date: reminderDate }
+          ]
+        }
         : p
     ));
 
@@ -104,6 +101,7 @@ export default function ProjectDetails() {
     setReminderDate("");
   };
 
+  //delete reminder
   const deleteReminder = (rid) => {
     setProjects(projects.map(p =>
       p.id === project.id
@@ -117,11 +115,9 @@ export default function ProjectDetails() {
     return new Date(date) >= today;
   };
 
-  /* ================= UI ================= */
   return (
     <div className="p-6 max-w-6xl mx-auto space-y-6">
 
-      {/* ===== PROJECT SUMMARY ===== */}
       <div className="border p-5 rounded-lg shadow space-y-2">
         <div className="flex justify-between items-center">
           <h1 className="text-2xl font-bold">{project.name}</h1>
@@ -141,7 +137,6 @@ export default function ProjectDetails() {
           Start: <b>{project.startDate}</b> | End: <b>{project.endDate}</b>
         </p>
 
-        {/* Assignees */}
         <div className="flex gap-2 flex-wrap mt-2">
           {project.assignees?.map((a, i) => (
             <span key={i} className="bg-blue-500 text-white px-2 py-1 rounded text-sm">
@@ -150,17 +145,14 @@ export default function ProjectDetails() {
           ))}
         </div>
 
-        {/* Progress */}
         <ProgressBar completed={completedTasks} total={totalTasks} />
       </div>
 
-      {/* ===== TASK SECTION ===== */}
       <div className="border p-5 rounded-lg shadow">
         <h2 className="text-lg font-semibold mb-3">
           Tasks ({totalTasks})
         </h2>
 
-        {/* Add Task (Responsive) */}
         <div className="flex flex-col md:flex-row md:gap-2 gap-2 mb-4">
           <input
             value={taskName}
@@ -197,7 +189,6 @@ export default function ProjectDetails() {
           </button>
         </div>
 
-        {/* Task List (Scrollable on mobile) */}
         <div className="overflow-x-auto">
           <table className="w-full min-w-[600px] border">
             <thead className="bg-gray-100">
@@ -240,11 +231,9 @@ export default function ProjectDetails() {
         </div>
       </div>
 
-      {/* ===== REMINDERS ===== */}
       <div className="border p-5 rounded-lg shadow">
         <h2 className="text-lg font-semibold mb-2">Reminders</h2>
 
-        {/* Add Reminder (Responsive) */}
         <div className="flex flex-col sm:flex-row gap-2 mb-3">
           <input
             type="date"
@@ -272,9 +261,8 @@ export default function ProjectDetails() {
             .map(r => (
               <li
                 key={r.id}
-                className={`flex justify-between items-center p-2 rounded ${
-                  isUpcoming(r.date) ? "bg-yellow-100" : "bg-gray-100"
-                }`}
+                className={`flex justify-between items-center p-2 rounded ${isUpcoming(r.date) ? "bg-yellow-100" : "bg-gray-100"
+                  }`}
               >
                 <span>{r.date} — {r.text}</span>
                 <AiFillDelete

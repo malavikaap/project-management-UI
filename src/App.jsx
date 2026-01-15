@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import CreateProject from "./pages/CreateProject";
 import ProjectDetails from "./pages/ProjectDetails";
-import EditProject from "./pages/EditProject"; // <-- import here
+import EditProject from "./pages/EditProject";
 
 function App() {
   return (
@@ -11,7 +11,7 @@ function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/create" element={<CreateProject />} />
         <Route path="/project/:id" element={<ProjectDetails />} />
-        <Route path="/edit/:id" element={<EditProject />} />  {/* <-- add this */}
+        <Route path="/edit/:id" element={<EditProject />} />
       </Routes>
     </BrowserRouter>
   );
